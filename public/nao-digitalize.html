@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141C26" />
+
+    <!-- Google tag (gtag.js) · Google Ads AW-17338852634 + GA4 G-EJ6JSMNH8B -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17338852634"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17338852634');
+      gtag('config', 'G-EJ6JSMNH8B');
+    </script>
+
+    <title>Eu avisei. · Angels Coffee Br</title>
+    <meta
+      name="description"
+      content="Você digitalizou o QR Code que avisava para não digitalizar. Agora vai ter que conhecer a Angels Coffee Br, cafeteria e floraria em Uruaçu-GO."
+    />
+    <link rel="canonical" href="https://angelscoffeebr.com.br/nao-digitalize" />
+    <meta name="robots" content="noindex, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Angels Coffee Br" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Eu avisei. · Angels Coffee Br" />
+    <meta property="og:description" content="Você não obedeceu. Agora vai ter que conhecer a Angels Coffee Br, em Uruaçu-GO." />
+    <meta property="og:url" content="https://angelscoffeebr.com.br/nao-digitalize" />
+    <meta property="og:image" content="https://angelscoffeebr.com.br/img/ambiente/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Eu avisei. · Angels Coffee Br" />
+    <meta name="twitter:description" content="Você não obedeceu. Agora vai ter que conhecer a Angels Coffee Br, em Uruaçu-GO." />
+    <meta name="twitter:image" content="https://angelscoffeebr.com.br/img/ambiente/hero.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="video" href="/videos/nao-digitalize.mp4" type="video/mp4" />
+
+    <style>
+      :root{
+        --primary:#1E2A38; --primary-light:#2C3E52;
+        --accent:#C2A14D; --accent-dark:#A8893B; --sage:#9DA98C;
+        --ink:#1E2A38; --deep:#141C26; --cream:#F6F1E7;
+      }
+      *{box-sizing:border-box;margin:0;padding:0}
+      html{scroll-behavior:smooth}
+      body{
+        font-family:'Inter',system-ui,sans-serif;
+        background:var(--deep); color:var(--cream);
+        -webkit-font-smoothing:antialiased; overflow-x:hidden;
+      }
+      img,video{max-width:100%;display:block}
+      a{color:inherit;text-decoration:none}
+      .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+      .display{font-family:'Libre Caslon Display',Georgia,serif}
+      .serif-italic{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+      .eyebrow{font-family:'JetBrains Mono','Inter',monospace;font-weight:500;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+
+      /* Entrance animation — disabled for reduced motion */
+      .rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.25,.46,.45,.94) forwards}
+      @keyframes rise{to{opacity:1;transform:translateY(0)}}
+      @media (prefers-reduced-motion: reduce){
+        .rise{animation:none;opacity:1;transform:none}
+        .bounce{animation:none !important}
+      }
+
+      /* Fold 1 */
+      .warn{
+        min-height:100svh; min-height:100dvh;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        text-align:center; position:relative; padding:64px 0 40px;
+        background:
+          radial-gradient(60% 50% at 50% 0%, rgba(194,161,77,.14), transparent 70%),
+          var(--deep);
+      }
+      .warn .brandmark{position:absolute;top:26px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px}
+      .warn .brandmark img{height:22px;width:22px;border-radius:6px;object-fit:cover}
+      .warn .brandmark span{font-family:'Libre Caslon Display',serif;font-size:.85rem;color:rgba(246,241,231,.65)}
+      .warn h1{
+        font-family:'Libre Caslon Display',serif;font-weight:400;
+        font-size:clamp(3rem,15vw,5.5rem);line-height:.94;letter-spacing:-.01em;
+        color:#fff;
+      }
+      .warn h1 .dot{color:var(--accent)}
+      .warn p{
+        margin-top:20px;max-width:24rem;
+        font-size:clamp(1rem,4vw,1.2rem);line-height:1.5;color:rgba(246,241,231,.72);
+      }
+      .warn p b{color:var(--accent);font-weight:600}
+      .bounce{margin-top:52px;animation:float 2.4s ease-in-out infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+      /* Fold 2 — video */
+      .video-section{padding:0 20px;margin-top:-4px}
+      .video-card{
+        max-width:420px;margin:0 auto;border-radius:28px;overflow:hidden;
+        position:relative;aspect-ratio:9/16;max-height:78dvh;
+        background:#0d1319;box-shadow:0 30px 80px rgba(0,0,0,.5);
+        border:1px solid rgba(194,161,77,.18);
+      }
+      .video-card video{width:100%;height:100%;object-fit:cover;display:block}
+
+      /* Fold 3 — invite + CTAs */
+      .invite{padding:76px 0 8px;text-align:center}
+      .invite p.lead{
+        font-family:'Libre Caslon Display',serif;font-weight:400;
+        font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.2;color:#fff;
+      }
+      .invite p.lead .serif-italic{color:var(--accent);display:block;margin-top:2px}
+
+      .ctas{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+      .btn{
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        font-weight:600;font-size:1rem;padding:18px 24px;border-radius:999px;
+        transition:transform .25s cubic-bezier(.25,.46,.45,.94),box-shadow .25s ease;
+      }
+      .btn:active{transform:scale(.98)}
+      .btn-gold{background:var(--accent);color:var(--deep);box-shadow:0 12px 30px rgba(194,161,77,.3)}
+      .btn-gold:hover{transform:translateY(-2px)}
+      .btn-outline{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.22)}
+      .btn-outline:hover{border-color:rgba(194,161,77,.55);transform:translateY(-2px)}
+      .btn svg{flex:none}
+
+      /* Fold 4 — secret unlock */
+      .secret{padding:64px 0 96px}
+      .secret .ticket{
+        max-width:420px;margin:0 auto;padding:34px 28px;border-radius:22px;
+        text-align:center;background:linear-gradient(160deg,rgba(194,161,77,.09),rgba(255,255,255,.02));
+        border:1px solid rgba(194,161,77,.35);position:relative;
+        box-shadow:0 0 0 0 rgba(194,161,77,.35);animation:glow 3s ease-in-out infinite;
+      }
+      @keyframes glow{
+        0%,100%{box-shadow:0 0 0 0 rgba(194,161,77,.18)}
+        50%{box-shadow:0 0 32px 4px rgba(194,161,77,.14)}
+      }
+      .secret .kicker{font-size:.98rem;color:rgba(246,241,231,.7)}
+      .secret .unlock{
+        font-family:'Libre Caslon Display',serif;font-size:clamp(1.4rem,5.5vw,1.8rem);
+        color:#fff;margin-top:10px;
+      }
+      .secret .unlock .serif-italic{color:var(--accent)}
+      .secret .instruction{
+        margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:.78rem;
+        letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);
+        border-top:1px dashed rgba(194,161,77,.35);padding-top:16px;
+      }
+
+      footer{padding:0 0 44px;text-align:center}
+      footer a{
+        font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;
+        text-transform:uppercase;color:rgba(246,241,231,.4);
+      }
+      footer a:hover{color:var(--accent)}
+
+      @media(max-width:380px){
+        .video-card{max-height:72dvh}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fold 1 — o aviso -->
+    <section class="warn">
+      <div class="brandmark rise" style="animation-delay:.05s">
+        <img src="/img/logo/logo.png" alt="" aria-hidden="true" />
+        <span>Angels Coffee Br</span>
+      </div>
+      <div class="wrap">
+        <span class="eyebrow rise" style="animation-delay:.1s">O QR code avisou</span>
+        <h1 class="rise" style="animation-delay:.22s">EU AVISEI<span class="dot">.</span></h1>
+        <p class="rise" style="animation-delay:.4s">
+          Agora que você digitalizou… vai ter que conhecer a <b>Angels</b>.
+        </p>
+      </div>
+      <div class="bounce rise" style="animation-delay:.7s" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2A14D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Fold 2 — vídeo -->
+    <section class="video-section">
+      <div class="video-card">
+        <video
+          id="qrVideo"
+          poster="/videos/nao-digitalize-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline="true"
+          preload="auto"
+          aria-label="Produtos da Angels Coffee Br"
+        >
+          <source src="/videos/nao-digitalize.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <!-- Fold 3 — convite + CTAs -->
+    <section class="invite">
+      <div class="wrap">
+        <p class="lead">Já que chegou até aqui…<span class="serif-italic">vem tomar um café com a gente.</span></p>
+
+        <div class="ctas">
+          <a class="btn btn-gold" data-track="cardapio_click" href="https://angelscoffeebr.saipos.com" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1" /><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" /><path d="M6 2v2M10 2v2M14 2v2" /></svg>
+            Ver o cardápio
+          </a>
+          <a class="btn btn-outline" data-track="como_chegar_click" href="https://www.google.com/maps/search/?api=1&query=Av.+Transbrasiliana+170-B+Centro+Uruaçu+GO" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+            Como chegar
+          </a>
+          <a class="btn btn-outline" data-track="instagram_click" href="https://instagram.com/angelscoffeebr" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" /></svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fold 4 — experiência secreta -->
+    <section class="secret">
+      <div class="wrap">
+        <div class="ticket">
+          <p class="kicker">Ah… e já que você não obedeceu:</p>
+          <p class="unlock">Você desbloqueou <span class="serif-italic">uma coisa</span> 👀</p>
+          <p class="instruction">Mostre esta tela no caixa da Angels</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="/">Conhecer o site completo →</a>
+    </footer>
+
+    <script>
+      (function () {
+        var video = document.getElementById('qrVideo');
+
+        if (video) {
+          var tryPlay = function () {
+            var p = video.play();
+            if (p !== undefined) p.catch(function () {});
+          };
+          tryPlay();
+          if (video.paused) {
+            ['touchstart', 'click', 'scroll'].forEach(function (evt) {
+              document.addEventListener(evt, tryPlay, { once: true, passive: true });
+            });
+          }
+        }
+
+        function gtagEvent(name, params) {
+          if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+        }
+
+        gtagEvent('qr_campaign_view', { event_category: 'qr_campanha', event_label: 'nao_digitalize' });
+
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[data-track]');
+          if (!a) return;
+          var label = a.getAttribute('data-track');
+          gtagEvent(label, { event_category: 'qr_campanha', event_label: 'nao_digitalize' });
+
+          var href = (a.getAttribute('href') || '').toLowerCase();
+          if (href.indexOf('angelscoffeebr.saipos.com') !== -1) {
+            gtagEvent('conversion', { send_to: 'AW-17338852634/025-CI7N6K8cEJrK58tA' });
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) {
+            gtagEvent('conversion', { send_to: 'AW-17338852634/816gCKeBm60cEJrK58tA' });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
