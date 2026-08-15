@@ -681,6 +681,13 @@ function Flores() {
             Buquês, arranjos, rosas e box para aniversários, datas
             comemorativas, agradecimentos e surpresas.
           </p>
+          <a
+            href="/flores"
+            className="lift-on-hover inline-flex items-center gap-1.5 mt-5 font-semibold text-accent-dark"
+          >
+            Ver floricultura completa em Uruaçu
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
