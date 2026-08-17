@@ -8,6 +8,7 @@ import {
   Cake,
   GraduationCap,
   MapPin,
+  Navigation,
   Clock,
   Phone,
   ArrowUpRight,
@@ -34,6 +35,9 @@ const LINKS = {
   maps: 'https://www.google.com/maps/search/?api=1&query=Av.+Transbrasiliana+170-B+Centro+Uruaçu+GO',
   mapsEmbed:
     'https://maps.google.com/maps?q=Av.+Transbrasiliana+170-B+Centro+Uruaçu+GO&output=embed',
+  // Rota traçada a partir da localização atual de quem clica (sem API key, sem custo)
+  rota: 'https://www.google.com/maps/dir/?api=1&destination=Angels+Coffee+Br%2C+Av.+Transbrasiliana%2C+170-B%2C+Centro%2C+Urua%C3%A7u+-+GO&travelmode=driving',
+  waze: 'https://waze.com/ul?ll=-14.5278389%2C-49.1481459&navigate=yes',
 }
 
 const NAV_LINKS = [
@@ -86,6 +90,7 @@ function CTAButton({
   variant = 'primary',
   icon: Icon = ArrowUpRight,
   className = '',
+  ...rest
 }) {
   const base =
     'magnetic-btn inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold'
@@ -101,6 +106,7 @@ function CTAButton({
       target="_blank"
       rel="noopener noreferrer"
       className={`${base} ${styles} ${className}`}
+      {...rest}
     >
       {children}
       {Icon && <Icon className="h-4 w-4" strokeWidth={2.4} />}
@@ -590,6 +596,13 @@ function Cafe() {
                 a uma refeição leve e saborosa.
               </span>
             </h2>
+            <a
+              href="/cafeteria-uruacu"
+              className="lift-on-hover inline-flex items-center gap-1.5 mt-5 font-semibold text-accent-dark"
+            >
+              Conheça a cafeteria em Uruaçu
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
           <p className="text-muted text-base sm:text-lg leading-relaxed max-w-md">
             A Angels Coffee oferece uma culinária feita com cuidado, bons
@@ -1097,15 +1110,18 @@ function Contato() {
                 allowFullScreen
               />
             </div>
-            <a
-              href={LINKS.maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lift-on-hover inline-flex items-center gap-1.5 mt-5 font-semibold text-accent-dark"
-            >
-              Abrir no Maps
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <div className="flex flex-wrap gap-3 mt-6">
+              <CTAButton href={LINKS.rota} icon={Navigation} data-route="google">
+                Traçar rota até a gente
+              </CTAButton>
+              <CTAButton href={LINKS.waze} variant="dark" icon={null} data-route="waze">
+                Abrir no Waze
+              </CTAButton>
+            </div>
+            <p className="text-muted text-sm mt-4">
+              A rota usa a sua localização atual e abre direto no aplicativo de
+              mapas do celular.
+            </p>
           </div>
         </div>
       </div>
@@ -1264,6 +1280,11 @@ export default function App() {
         window.gtag('event', 'conversion', {
           send_to: 'AW-17338852634/025-CI7N6K8cEJrK58tA',
         })
+      }
+      // GA4: mede pedidos de rota (a ação nº1 no Perfil da Empresa no Google)
+      const rota = a.getAttribute('data-route')
+      if (rota) {
+        window.gtag('event', 'pedir_rota', { app: rota, pagina: 'home' })
       }
     }
     document.addEventListener('click', onClick)
