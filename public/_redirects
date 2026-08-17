@@ -1,0 +1,6 @@
+# Domínio canônico: tudo que chegar pelo subdomínio do Netlify vai de 301
+# para angelscoffeebr.com.br. Evita que o mesmo conteúdo seja servido em dois
+# hosts (o rel=canonical de cada página já aponta pro .com.br; o 301 fecha).
+# O "!" força o redirect mesmo quando o arquivo existe no deploy.
+https://angelscoffeebr.netlify.app/*  https://angelscoffeebr.com.br/:splat  301!
+http://angelscoffeebr.netlify.app/*   https://angelscoffeebr.com.br/:splat  301!

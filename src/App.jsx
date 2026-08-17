@@ -399,7 +399,7 @@ function Hero() {
       <div className="absolute inset-0">
         <img
           src="/img/ambiente/hero.jpg"
-          alt="Ambiente aconchegante da Angels Coffee Br, cafeteria e floraria no centro de Uruaçu-GO"
+          alt="Ambiente aconchegante da Angels Coffee Br, cafeteria e floricultura no Centro de Uruaçu-GO"
           className="w-full h-full object-cover brightness-[.55]"
         />
         <div className="absolute inset-0 bg-gradient-to-tr from-primary-dark/80 via-primary-dark/40 to-primary-dark/70" />
@@ -417,25 +417,27 @@ function Hero() {
         <div className="px-6 sm:px-10 lg:px-16 max-w-4xl">
           <p className="hero-meta mb-6">
             <Eyebrow className="text-accent/90">
-              Cafeteria · Floraria · Presentes — Uruaçu-GO
+              Cafeteria · Floricultura · Presentes — Uruaçu-GO
             </Eyebrow>
           </p>
 
           <h1 className="font-display font-extrabold text-white leading-[0.98] tracking-tight">
             <span className="hero-line-1 block text-4xl sm:text-6xl md:text-7xl">
-              Mais que uma cafeteria.
+              Café, flores e presentes
             </span>
             <span
               className="hero-line-2 block font-serif italic font-medium text-accent text-5xl sm:text-7xl md:text-8xl lg:text-9xl mt-2"
               style={{ lineHeight: '0.92' }}
             >
-              Uma experiência.
+              no Centro de Uruaçu.
             </span>
           </h1>
 
-          <p className="hero-meta mx-auto max-w-xl text-white/75 text-base sm:text-lg mt-8 leading-relaxed">
-            Cafés especiais, croissants, toasts, sanduíches artesanais, tortas
-            salgadas, flores e presentes para diferentes momentos e ocasiões.
+          <p className="hero-meta mx-auto max-w-2xl text-white/75 text-base sm:text-lg mt-8 leading-relaxed">
+            Uma cafeteria com cafés especiais, café da manhã, croissants, toasts
+            e tortas salgadas para o lanche da tarde. E uma floricultura para
+            buquês, flores e presentes. Tudo na Av. Transbrasiliana, com
+            delivery em Uruaçu.
           </p>
 
           <div className="hero-cta mt-10 flex flex-col sm:flex-row gap-4 justify-center">
@@ -507,17 +509,26 @@ function Historia() {
           <div>
             <Eyebrow>Nossa História</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Afeto em detalhes,
+              Uma cafeteria diferente
               <span className="block font-serif italic font-medium text-accent-dark">
-                desde dezembro de 2024.
+                no Centro de Uruaçu.
               </span>
             </h2>
             <div className="mt-7 space-y-5 text-muted text-base sm:text-lg leading-relaxed max-w-xl">
               <p>
                 A Angels Coffee Br nasceu em dezembro de 2024 para reunir café,
-                comida bem preparada, flores e presentes em um só lugar. Nosso
-                espaço foi pensado para receber bem, seja para tomar um café,
-                comer algo especial, pedir delivery ou escolher um presente.
+                comida bem preparada, flores e presentes em um espaço acolhedor
+                no coração de Uruaçu.
+              </p>
+              <p>
+                Aqui você começa o dia com um café da manhã, faz uma pausa para
+                um café especial, aproveita o lanche da tarde, pede pelo
+                delivery ou escolhe flores e presentes para alguém especial.
+              </p>
+              <p>
+                Mantemos o cuidado nos detalhes, mas acreditamos que uma boa
+                experiência começa pelo essencial: comida gostosa, café bem
+                preparado e vontade de voltar. <em>Afeto em detalhes.</em>
               </p>
             </div>
           </div>
@@ -591,25 +602,34 @@ function Cafe() {
           <div className="max-w-2xl">
             <Eyebrow>O Café</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Da pausa para o café
+              Café da manhã e lanche
               <span className="block font-serif italic font-medium text-accent-dark">
-                a uma refeição leve e saborosa.
+                da tarde em Uruaçu.
               </span>
             </h2>
-            <a
-              href="/cafeteria-uruacu"
-              className="lift-on-hover inline-flex items-center gap-1.5 mt-5 font-semibold text-accent-dark"
-            >
-              Conheça a cafeteria em Uruaçu
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5">
+              <a
+                href="/cafeteria-uruacu"
+                className="lift-on-hover inline-flex items-center gap-1.5 font-semibold text-accent-dark"
+              >
+                Conheça a cafeteria
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/cardapio"
+                className="lift-on-hover inline-flex items-center gap-1.5 font-semibold text-accent-dark"
+              >
+                Ver o cardápio completo
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
           <p className="text-muted text-base sm:text-lg leading-relaxed max-w-md">
-            A Angels Coffee oferece uma culinária feita com cuidado, bons
-            ingredientes e combinações que fogem do comum. Todo nosso cardápio
-            possui preparo artesanal, sabores marcantes e uma apresentação
-            delicada, criando uma experiência pensada para ser apreciada em cada
-            detalhe.
+            Do espresso ao cappuccino, dos croissants às tortas salgadas, nosso
+            cardápio reúne opções para um café da manhã gostoso, um lanche no
+            meio da tarde ou simplesmente um bom café. Trabalhamos com cafés
+            especiais, preparo artesanal e ingredientes escolhidos para que cada
+            visita valha a pena.
           </p>
         </div>
 
@@ -964,14 +984,16 @@ function Ambiente() {
           <div className="max-w-2xl">
             <Eyebrow>O Ambiente</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Um cantinho instagramável
+              Uma cafeteria aconchegante
               <span className="block font-serif italic font-medium text-accent-dark">
-                em Uruaçu.
+                no Centro de Uruaçu.
               </span>
             </h2>
             <p className="text-muted text-base sm:text-lg mt-6 leading-relaxed max-w-xl">
-              Um espaço bonito e acolhedor no centro de Uruaçu para tomar café,
-              comer bem, conversar e aproveitar com calma.
+              Um espaço bonito e tranquilo para tomar café, comer bem,
+              conversar, trabalhar por algumas horas, encontrar alguém ou
+              simplesmente aproveitar o dia com calma. Salão interno e pátio
+              externo, na Av. Transbrasiliana.
             </p>
           </div>
           <a
@@ -1043,14 +1065,15 @@ function Contato() {
           <div className="lg:col-span-5">
             <Eyebrow>Contato</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Venha tomar
+              Venha conhecer a Angels
               <span className="block font-serif italic font-medium text-accent-dark">
-                um café com a gente.
+                Coffee Br em Uruaçu.
               </span>
             </h2>
             <p className="text-muted text-base sm:text-lg mt-6 leading-relaxed max-w-md">
-              Passe na loja, peça pelo delivery ou fale conosco pelo WhatsApp.
-              Estamos na Av. Transbrasiliana, 170-B, Centro — Uruaçu-GO.
+              Passe para um café da manhã, venha para o lanche da tarde ou peça
+              pelo delivery. Estamos na Av. Transbrasiliana, 170-B, Centro —
+              Uruaçu-GO, logo abaixo do Terminal Rodoviário.
             </p>
 
             <div className="mt-10 space-y-4">
@@ -1155,6 +1178,10 @@ function Footer() {
             <p className="font-serif italic text-accent text-2xl">
               Afeto em detalhes.
             </p>
+            <p className="text-white/60 text-sm mt-3 max-w-xs leading-relaxed">
+              Cafeteria, café da manhã, delivery, flores e presentes no Centro
+              de Uruaçu-GO.
+            </p>
             <span className="mt-5 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">
               <Sparkles className="h-3.5 w-3.5 text-accent" />
               <span className="font-mono text-[10px] uppercase tracking-widest text-white/70">
@@ -1169,6 +1196,23 @@ function Footer() {
             </p>
             <ul className="space-y-2.5">
               {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="text-white/65 hover:text-accent transition text-sm"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              {[
+                { href: '/cardapio', label: 'Cardápio completo' },
+                { href: '/cafeteria-uruacu', label: 'Cafeteria em Uruaçu' },
+                { href: '/delivery-uruacu', label: 'Delivery em Uruaçu' },
+                { href: '/flores', label: 'Floricultura em Uruaçu' },
+                { href: '/presentes', label: 'Presentes' },
+                { href: '/eventos', label: 'Eventos e comemorações' },
+              ].map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
