@@ -31,12 +31,13 @@ const prefersReducedMotion =
 const LINKS = {
   saipos: 'https://angelscoffeebr.saipos.com',
   whatsapp: 'https://wa.me/5562986205474',
+  phone: 'tel:+5562986205474',
   instagram: 'https://instagram.com/angelscoffeebr',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Av.+Transbrasiliana+170-B+Centro+Uruaçu+GO',
+  maps: 'https://www.google.com/maps?cid=1273370418481245371',
   mapsEmbed:
-    'https://maps.google.com/maps?q=Av.+Transbrasiliana+170-B+Centro+Uruaçu+GO&output=embed',
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s1273370418481245371',
   // Rota traçada a partir da localização atual de quem clica (sem API key, sem custo)
-  rota: 'https://www.google.com/maps/dir/?api=1&destination=Angels+Coffee+Br%2C+Av.+Transbrasiliana%2C+170-B%2C+Centro%2C+Urua%C3%A7u+-+GO&travelmode=driving',
+  rota: 'https://www.google.com/maps/dir/?api=1&destination=-14.5278389%2C-49.1481459&travelmode=driving',
   waze: 'https://waze.com/ul?ll=-14.5278389%2C-49.1481459&navigate=yes',
 }
 
@@ -165,10 +166,7 @@ function useInView({ once = true, rootMargin = '0px 0px -8% 0px', threshold = 0.
   const [inView, setInView] = useState(prefersReducedMotion)
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setInView(true)
-      return
-    }
+    if (prefersReducedMotion) return
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') {
       setInView(true)
@@ -241,7 +239,7 @@ function Navbar() {
         <div className="flex items-center justify-between gap-6">
           <a href="#inicio" className="flex items-center gap-2.5 group">
             <img
-              src="/img/logo/logo.png"
+              src="/img/logo/logo-display.webp"
               alt="Angels Coffee Br"
               className="h-9 w-9 rounded-full object-cover ring-1 ring-accent/40 group-hover:ring-accent transition"
             />
@@ -282,7 +280,7 @@ function Navbar() {
 
           <button
             onClick={() => setOpen(true)}
-            className={`lg:hidden p-2 rounded-full ${
+            className={`lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-full ${
               scrolled ? 'text-ink' : 'text-white'
             }`}
             aria-label="Abrir menu"
@@ -310,7 +308,7 @@ function Navbar() {
           <div className="flex items-center justify-between mb-10">
             <span className="flex items-center gap-2.5">
               <img
-                src="/img/logo/logo.png"
+                src="/img/logo/logo-display.webp"
                 alt="Angels Coffee Br"
                 className="h-9 w-9 rounded-full object-cover"
               />
@@ -320,7 +318,7 @@ function Navbar() {
             </span>
             <button
               onClick={() => setOpen(false)}
-              className="p-2 rounded-full bg-divider/40"
+              className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-divider/40"
               aria-label="Fechar menu"
             >
               <X className="h-5 w-5" />
@@ -398,8 +396,12 @@ function Hero() {
       {/* Background image */}
       <div className="absolute inset-0">
         <img
-          src="/img/ambiente/hero.jpg"
+          src="/img/ambiente/hero.webp"
           alt="Ambiente aconchegante da Angels Coffee Br, cafeteria e floricultura no Centro de Uruaçu-GO"
+          width="1920"
+          height="1440"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover brightness-[.55]"
         />
         <div className="absolute inset-0 bg-gradient-to-tr from-primary-dark/80 via-primary-dark/40 to-primary-dark/70" />
@@ -1048,9 +1050,9 @@ function Contato() {
     },
     {
       icon: Phone,
-      label: 'WhatsApp',
+      label: 'Telefone',
       value: '(62) 98620-5474',
-      href: LINKS.whatsapp,
+      href: LINKS.phone,
     },
   ]
 
@@ -1098,8 +1100,8 @@ function Contato() {
                   <a
                     key={i}
                     href={c.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={c.href.startsWith('http') ? '_blank' : undefined}
+                    rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="lift-on-hover flex items-start gap-4 group"
                   >
                     {inner}
@@ -1167,7 +1169,7 @@ function Footer() {
           <div className="col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
               <img
-                src="/img/logo/logo.png"
+                src="/img/logo/logo-display.webp"
                 alt="Angels Coffee Br"
                 className="h-10 w-10 rounded-full object-cover"
               />
@@ -1210,6 +1212,7 @@ function Footer() {
                 { href: '/cafeteria-uruacu', label: 'Cafeteria em Uruaçu' },
                 { href: '/delivery-uruacu', label: 'Delivery em Uruaçu' },
                 { href: '/flores', label: 'Floricultura em Uruaçu' },
+                { href: '/buque', label: 'Buquês de flores' },
                 { href: '/presentes', label: 'Presentes' },
                 { href: '/eventos', label: 'Eventos e comemorações' },
               ].map((l) => (
@@ -1239,9 +1242,7 @@ function Footer() {
               <li className="text-white/65">Sáb 08:00–12:00 · Dom fechado</li>
               <li>
                 <a
-                  href={LINKS.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={LINKS.phone}
                   className="text-white/65 hover:text-accent transition"
                 >
                   (62) 98620-5474
