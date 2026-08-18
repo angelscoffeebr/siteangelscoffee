@@ -1320,15 +1320,28 @@ export default function App() {
         window.gtag('event', 'conversion', {
           send_to: 'AW-17338852634/816gCKeBm60cEJrK58tA',
         })
+        // Espelha a conversão do Ads como evento nomeado no GA4
+        window.gtag('event', 'contato_whatsapp', {
+          send_to: 'G-EJ6JSMNH8B',
+          pagina: 'home',
+        })
       } else if (href.includes('angelscoffeebr.saipos.com')) {
         window.gtag('event', 'conversion', {
           send_to: 'AW-17338852634/025-CI7N6K8cEJrK58tA',
+        })
+        window.gtag('event', 'pedir_delivery', {
+          send_to: 'G-EJ6JSMNH8B',
+          pagina: 'home',
         })
       }
       // GA4: mede pedidos de rota (a ação nº1 no Perfil da Empresa no Google)
       const rota = a.getAttribute('data-route')
       if (rota) {
-        window.gtag('event', 'pedir_rota', { app: rota, pagina: 'home' })
+        window.gtag('event', 'pedir_rota', {
+          send_to: 'G-EJ6JSMNH8B',
+          app: rota,
+          pagina: 'home',
+        })
       }
     }
     document.addEventListener('click', onClick)

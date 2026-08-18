@@ -382,11 +382,13 @@
         var href = a.href || '';
         if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) {
           window.gtag('event', 'conversion', { send_to: 'AW-17338852634/816gCKeBm60cEJrK58tA' });
+          window.gtag('event', 'contato_whatsapp', { send_to: 'G-EJ6JSMNH8B', pagina: 'delivery-uruacu' });
         } else if (href.indexOf('angelscoffeebr.saipos.com') !== -1) {
           window.gtag('event', 'conversion', { send_to: 'AW-17338852634/025-CI7N6K8cEJrK58tA' });
+          window.gtag('event', 'pedir_delivery', { send_to: 'G-EJ6JSMNH8B', pagina: 'delivery-uruacu' });
         }
         var rota = a.getAttribute('data-route');
-        if (rota) { window.gtag('event', 'pedir_rota', { app: rota, pagina: 'delivery-uruacu' }); }
+        if (rota) { window.gtag('event', 'pedir_rota', { send_to: 'G-EJ6JSMNH8B', app: rota, pagina: 'delivery-uruacu' }); }
       });
     </script>
   </body>
