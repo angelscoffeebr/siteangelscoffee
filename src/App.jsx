@@ -30,7 +30,9 @@ const prefersReducedMotion =
 ---------------------------------------------------------------- */
 const LINKS = {
   saipos: 'https://angelscoffeebr.saipos.com',
+  pedeai: 'https://pede.ai/go/uruac%C3%A7u/angels-coffee-br-30524',
   whatsapp: 'https://wa.me/5562986205474',
+  catalogo: 'https://www.iflores.app.br/angels-coffee-flowers',
   phone: 'tel:+5562986205474',
   instagram: 'https://instagram.com/angelscoffeebr',
   maps: 'https://www.google.com/maps?cid=1273370418481245371',
@@ -100,6 +102,10 @@ function CTAButton({
       ? 'bg-accent text-deep shadow-xl shadow-accent/30'
       : variant === 'dark'
       ? 'bg-primary text-background shadow-lg shadow-primary/30'
+      : variant === 'red'
+      ? 'bg-[#ED2D29] text-white shadow-xl shadow-[#ED2D29]/30'
+      : variant === 'rose'
+      ? 'bg-[#D6336C] text-white shadow-xl shadow-[#D6336C]/30'
       : 'glass-dark text-white border border-white/20'
   return (
     <a
@@ -268,16 +274,6 @@ function Navbar() {
             ))}
           </div>
 
-          <a
-            href={LINKS.saipos}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden lg:inline-flex magnetic-btn items-center gap-1.5 bg-primary text-background px-4 py-2 rounded-full text-sm font-semibold shadow-lg shadow-primary/30"
-          >
-            Pedir Delivery
-            <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
-          </a>
-
           <button
             onClick={() => setOpen(true)}
             className={`lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-full ${
@@ -444,10 +440,14 @@ function Hero() {
 
           <div className="hero-cta mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <CTAButton href={LINKS.saipos} icon={ArrowRight}>
-              Pedir Delivery
+              Pedir no nosso delivery
             </CTAButton>
-            <CTAButton href={LINKS.whatsapp} variant="glass" icon={Flower2}>
-              Flores no WhatsApp
+            <CTAButton href={LINKS.pedeai} variant="red" icon={null}>
+              <img src="/img/logo/pedeai-icon.png" alt="" aria-hidden="true" width="20" height="18" className="h-[18px] w-auto" />
+              Pedir pelo Pede.ai
+            </CTAButton>
+            <CTAButton href="/flores" target="_self" rel={undefined} variant="rose" icon={Flower2}>
+              Pedir Flores
             </CTAButton>
           </div>
         </div>
@@ -511,26 +511,20 @@ function Historia() {
           <div>
             <Eyebrow>Nossa História</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Uma cafeteria diferente
+              Cafeteria e floricultura
               <span className="block font-serif italic font-medium text-accent-dark">
                 no Centro de Uruaçu.
               </span>
             </h2>
             <div className="mt-7 space-y-5 text-muted text-base sm:text-lg leading-relaxed max-w-xl">
               <p>
-                A Angels Coffee Br nasceu em dezembro de 2024 para reunir café,
-                comida bem preparada, flores e presentes em um espaço acolhedor
-                no coração de Uruaçu.
+                A Angels Coffee Br abriu em dezembro de 2024 no Centro de Uruaçu: uma cafeteria com cozinha própria e uma floricultura no mesmo endereço.
               </p>
               <p>
-                Aqui você começa o dia com um café da manhã, faz uma pausa para
-                um café especial, aproveita o lanche da tarde, pede pelo
-                delivery ou escolhe flores e presentes para alguém especial.
+                Servimos café da manhã, cafés especiais e lanche da tarde, no salão ou por delivery. Na floricultura, montamos buquês, box e presentes.
               </p>
               <p>
-                Mantemos o cuidado nos detalhes, mas acreditamos que uma boa
-                experiência começa pelo essencial: comida gostosa, café bem
-                preparado e vontade de voltar. <em>Afeto em detalhes.</em>
+                O critério é o mesmo nas duas frentes: bons ingredientes, preparo cuidadoso e apresentação impecável. <em>Afeto em detalhes.</em>
               </p>
             </div>
           </div>
@@ -564,7 +558,7 @@ const CAFE_ITEMS = [
   {
     name: 'Cappuccino',
     img: '/img/produtos/cafe-capuccino.jpg',
-    desc: 'Cremoso e aromático, do nosso jeito.',
+    desc: 'Espresso e leite vaporizado, com espuma cremosa.',
   },
   {
     name: 'Velvet Matcha',
@@ -574,7 +568,7 @@ const CAFE_ITEMS = [
   {
     name: 'Café da Manhã de Hotel',
     img: '/img/produtos/cafe-da-manha-hotel.jpg',
-    desc: 'Ovos cremosos, bacon, cream cheese e frutas. O dia começa bem.',
+    desc: 'Ovos cremosos, bacon, cream cheese e frutas.',
   },
   {
     name: 'Toast Caprese',
@@ -589,7 +583,7 @@ const CAFE_ITEMS = [
   {
     name: 'Torta de Frango',
     img: '/img/produtos/torta-frango.jpg',
-    desc: 'Massa amanteigada e recheio cremoso. Uma das nossas tortas salgadas.',
+    desc: 'Massa amanteigada e recheio cremoso de frango.',
   },
 ]
 
@@ -627,11 +621,7 @@ function Cafe() {
             </div>
           </div>
           <p className="text-muted text-base sm:text-lg leading-relaxed max-w-md">
-            Do espresso ao cappuccino, dos croissants às tortas salgadas, nosso
-            cardápio reúne opções para um café da manhã gostoso, um lanche no
-            meio da tarde ou simplesmente um bom café. Trabalhamos com cafés
-            especiais, preparo artesanal e ingredientes escolhidos para que cada
-            visita valha a pena.
+            Do espresso ao cappuccino, dos croissants às tortas salgadas, o cardápio cobre do café da manhã ao lanche da tarde. Trabalhamos com cafés especiais e preparo artesanal.
           </p>
         </div>
 
@@ -687,11 +677,11 @@ function Cafe() {
    Flores & Presentes
 ---------------------------------------------------------------- */
 const FLORES_ITEMS = [
-  { img: '/img/flores/flores-1.jpg', title: 'Box de Rosas & Ferrero', desc: 'Rosas e chocolates para uma surpresa irresistível.' },
-  { img: '/img/flores/flores-2.jpg', title: 'Box de Rosas', desc: 'Rosas selecionadas em box, prontas para encantar.' },
+  { img: '/img/flores/flores-1.jpg', title: 'Box de Rosas & Ferrero', desc: 'Rosas em box com bombons Ferrero Rocher.' },
+  { img: '/img/flores/flores-2.jpg', title: 'Box de Rosas', desc: 'Rosas selecionadas, arranjadas em box.' },
   { img: '/img/flores/flores-3.jpg', title: 'Box Flores & Café', desc: 'Mini roseira com nossos cafés especiais.' },
-  { img: '/img/flores/flores-4.jpg', title: 'Box Presente', desc: 'Flores e mimos montados com carinho.' },
-  { img: '/img/flores/flores-5.jpg', title: 'Box Café da Manhã', desc: 'Flores, café e quitutes para começar bem o dia.' },
+  { img: '/img/flores/flores-4.jpg', title: 'Box Presente', desc: 'Flores com uma seleção de presentes.' },
+  { img: '/img/flores/flores-5.jpg', title: 'Box Café da Manhã', desc: 'Flores, café e itens do nosso café da manhã.' },
 ]
 
 function Flores() {
@@ -707,14 +697,13 @@ function Flores() {
         <div className="max-w-2xl mb-14">
           <Eyebrow>Flores &amp; Presentes</Eyebrow>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-            Flores que falam
+            Flores, box
             <span className="block font-serif italic font-medium text-accent-dark">
-              por você.
+              e presentes de luxo.
             </span>
           </h2>
           <p className="text-muted text-base sm:text-lg mt-6 leading-relaxed max-w-xl">
-            Buquês, arranjos, rosas e box para aniversários, datas
-            comemorativas, agradecimentos e surpresas.
+            Buquês, arranjos e box de rosas, montados na loja. Compre pronto no catálogo online ou peça sob medida pelo WhatsApp.
           </p>
           <a
             href="/flores"
@@ -763,20 +752,19 @@ function Flores() {
                 <Gift className="h-6 w-6 text-accent" strokeWidth={2.2} />
               </span>
               <h3 className="font-display font-bold text-2xl sm:text-3xl mt-6 leading-tight">
-                Montamos seu presente com você.
+                Prefere algo pronto?
               </h3>
               <p className="text-background/70 text-sm mt-3 leading-relaxed">
-                Você nos conta a ocasião e nós ajudamos a escolher uma opção
-                bonita, bem apresentada e de acordo com a disponibilidade dos
-                itens.
+                Veja nossos produtos com foto e preço no catálogo online e
+                compre direto por lá.
               </p>
             </div>
             <CTAButton
-              href={`${LINKS.whatsapp}?text=Olá!%20Quero%20um%20orçamento%20de%20flores%2Fpresentes`}
+              href={LINKS.catalogo}
               icon={ArrowUpRight}
               className="mt-8 w-full"
             >
-              Falar no WhatsApp
+              Veja nosso catálogo online
             </CTAButton>
           </Reveal>
         </div>
@@ -793,7 +781,7 @@ const OCASIOES = [
     num: '01',
     icon: Heart,
     title: 'Dia das Mães',
-    line: 'Surpreenda com um box exclusivo de flores e café.',
+    line: 'Box de flores com café especial.',
     img: '/img/flores/flores-1.jpg',
     text: 'Quero%20encomendar%20para%20o%20Dia%20das%20Mães',
   },
@@ -801,7 +789,7 @@ const OCASIOES = [
     num: '02',
     icon: Heart,
     title: 'Dia dos Namorados',
-    line: 'Rosas, doces e um presente que fala por você.',
+    line: 'Rosas, chocolates e presentes.',
     img: '/img/flores/flores-4.jpg',
     text: 'Quero%20encomendar%20para%20o%20Dia%20dos%20Namorados',
   },
@@ -809,7 +797,7 @@ const OCASIOES = [
     num: '03',
     icon: Cake,
     title: 'Aniversários',
-    line: 'Box, buquê e brownie para adoçar a data.',
+    line: 'Buquês, box e doces da casa.',
     img: '/img/flores/flores-2.jpg',
     text: 'Quero%20encomendar%20para%20um%20Aniversário',
   },
@@ -817,7 +805,7 @@ const OCASIOES = [
     num: '04',
     icon: GraduationCap,
     title: 'Formaturas & Datas Especiais',
-    line: 'Celebre conquistas com um presente à altura.',
+    line: 'Buquês e box para entregar no dia.',
     img: '/img/flores/flores-3.jpg',
     text: 'Quero%20encomendar%20para%20Formatura%20ou%20Data%20Especial',
   },
@@ -860,14 +848,13 @@ function Ocasioes() {
       <div className="max-w-7xl mx-auto mb-16 px-2 sm:px-10">
         <Eyebrow>Ocasiões</Eyebrow>
         <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight max-w-3xl">
-          Nenhuma data especial
+          Datas
           <span className="block font-serif italic font-medium text-accent-dark">
-            passa em branco.
+            especiais.
           </span>
         </h2>
         <p className="text-muted text-base sm:text-lg mt-6 leading-relaxed max-w-xl">
-          Encomende com antecedência e garanta o presente perfeito para cada
-          momento. A gente monta, embala e entrega com afeto.
+          Em datas de alta procura, encomende com antecedência. Montamos, embalamos e entregamos em Uruaçu.
         </p>
       </div>
 
@@ -986,16 +973,13 @@ function Ambiente() {
           <div className="max-w-2xl">
             <Eyebrow>O Ambiente</Eyebrow>
             <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-ink mt-5 leading-[1.05] tracking-tight">
-              Uma cafeteria aconchegante
+              Salão e pátio
               <span className="block font-serif italic font-medium text-accent-dark">
                 no Centro de Uruaçu.
               </span>
             </h2>
             <p className="text-muted text-base sm:text-lg mt-6 leading-relaxed max-w-xl">
-              Um espaço bonito e tranquilo para tomar café, comer bem,
-              conversar, trabalhar por algumas horas, encontrar alguém ou
-              simplesmente aproveitar o dia com calma. Salão interno e pátio
-              externo, na Av. Transbrasiliana.
+              Salão interno e pátio externo, na Av. Transbrasiliana. Um lugar tranquilo para um café, uma reunião ou algumas horas de trabalho.
             </p>
           </div>
           <a
@@ -1323,6 +1307,16 @@ export default function App() {
         })
         // Espelha a conversão do Ads como evento nomeado no GA4
         window.gtag('event', 'contato_whatsapp', {
+          send_to: 'G-EJ6JSMNH8B',
+          pagina: 'home',
+        })
+      } else if (href.includes('pede.ai')) {
+        window.gtag('event', 'pedir_pedeai', {
+          send_to: 'G-EJ6JSMNH8B',
+          pagina: 'home',
+        })
+      } else if (href.includes('iflores.app.br')) {
+        window.gtag('event', 'catalogo_flores', {
           send_to: 'G-EJ6JSMNH8B',
           pagina: 'home',
         })
