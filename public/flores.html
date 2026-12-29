@@ -14,6 +14,7 @@
       gtag('config', 'AW-17338852634');
       gtag('config', 'G-EJ6JSMNH8B');
     </script>
+    <script defer src="/whatsapp-links.js"></script>
 
     <title>Floricultura em Uruaçu | Buquês, Flores e Entrega · Angels Coffee Br</title>
     <meta
@@ -337,7 +338,7 @@
     </section>
 
     <!-- Como funciona -->
-    <section class="block">
+    <section class="block" id="como-funciona">
       <div class="wrap">
         <div class="sec-head">
           <span class="eyebrow">Como comprar</span>
@@ -445,8 +446,7 @@
         if (!a || typeof window.gtag !== 'function') return;
         var href = a.href || '';
         if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) {
-          window.gtag('event', 'conversion', { send_to: 'AW-17338852634/816gCKeBm60cEJrK58tA' });
-          window.gtag('event', 'contato_whatsapp', { send_to: 'G-EJ6JSMNH8B', pagina: 'flores' });
+          // A conversão de flores e o evento generate_lead são enviados por /whatsapp-links.js.
         } else if (href.indexOf('iflores.app.br') !== -1) {
           window.gtag('event', 'catalogo_flores', { send_to: 'G-EJ6JSMNH8B', pagina: 'flores' });
         } else if (href.indexOf('angelscoffeebr.saipos.com') !== -1) {
